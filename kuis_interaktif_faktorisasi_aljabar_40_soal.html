@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuis Interaktif Faktorisasi Aljabar - 40 Soal | SMP Kelas 7</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Canvas Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <!-- KaTeX CSS & JS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f8fafc;
+        }
+        .font-heading {
+            font-family: 'Fredoka', cursive;
+        }
+        .card-shadow {
+            box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
+        }
+        .nav-btn-correct {
+            border-color: #10b981 !important;
+            background-color: #ecfdf5 !important;
+            color: #047857 !important;
+        }
+        .nav-btn-wrong {
+            border-color: #ef4444 !important;
+            background-color: #fef2f2 !important;
+            color: #b91c1c !important;
+        }
+        .katex {
+            font-size: 1.05em;
+        }
+        /* Custom scrollbar untuk grid navigasi pada layar kecil */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 5px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col justify-between select-none">
+
+    <!-- Header Navigation -->
+    <header class="bg-white border-b border-indigo-100 sticky top-0 z-40 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+            <div class="flex items-center space-x-3">
+                <div class="bg-indigo-600 text-white p-2.5 rounded-2xl shadow-md shrink-0">
+                    <i class="fa-solid fa-graduation-cap text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-base sm:text-lg md:text-xl font-bold font-heading text-indigo-900 leading-tight">Kuis Interaktif Aljabar</h1>
+                    <p class="text-[11px] sm:text-xs text-indigo-600 font-semibold">Faktorisasi Metode FPB • 40 Soal Bertingkat</p>
+                </div>
+            </div>
+
+            <div class="flex items-center space-x-2 sm:space-x-3">
+                <!-- Indikator Offline / Tersimpan Lokal -->
+                <div id="save-status" class="hidden md:flex items-center space-x-1.5 text-xs text-emerald-700 bg-emerald-50 px-3 py-1.5 rounded-xl border border-emerald-200 font-semibold" title="Semua jawaban disimpan otomatis di perangkat Anda">
+                    <i class="fa-solid fa-shield-check"></i>
+                    <span id="save-status-text">Tersimpan Lokal</span>
+                </div>
+                <!-- Skor Ringkas -->
+                <div class="bg-indigo-50 border border-indigo-200 px-3 sm:px-3.5 py-1.5 rounded-xl text-right shrink-0">
+                    <span class="text-[10px] text-indigo-600 font-bold uppercase block">Skor</span>
+                    <span id="header-score" class="text-sm sm:text-base font-extrabold text-indigo-700">0 / 40</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Banner Status Koneksi (Muncul hanya jika offline) -->
+    <div id="offline-banner" class="hidden bg-amber-500 text-white text-xs font-bold text-center py-1.5 px-4 shadow-sm">
+        <i class="fa-solid fa-wifi mr-1.5"></i> Mode Offline Aktif — Jangan khawatir, progres kuis tetap berjalan & tersimpan otomatis di browser Anda!
+    </div>
+
+    <!-- Main Content Area -->
+    <main class="max-w-6xl mx-auto px-4 py-6 flex-grow w-full grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+        <!-- ================= KOLOM KIRI: SOAL & INTERAKSI (LG: 8 COLS) ================= -->
+        <section class="lg:col-span-8 space-y-5">
+            
+            <!-- Card Soal -->
+            <div class="bg-white p-5 sm:p-6 md:p-8 rounded-3xl border border-indigo-100 card-shadow space-y-6 relative">
+                
+                <!-- Info Header Soal -->
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span id="question-badge" class="bg-indigo-600 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+                            Soal 1 dari 40
+                        </span>
+                        <span id="level-badge" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200">
+                            Level: Mudah
+                        </span>
+                        <span id="topic-tag" class="text-xs text-indigo-700 font-bold bg-indigo-50 px-2.5 py-1 rounded-lg">
+                            Faktor Konstan
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Teks Soal -->
+                <div class="space-y-2 min-h-[3.5rem] flex items-center">
+                    <h3 id="question-text" class="text-base md:text-lg font-bold text-slate-800 leading-relaxed">
+                        <!-- Diisi via JavaScript -->
+                    </h3>
+                </div>
+
+                <!-- Pilihan Jawaban -->
+                <div id="options-container" class="space-y-3 pt-1">
+                    <!-- Option Buttons diisi via JavaScript -->
+                </div>
+
+                <!-- Feedback & Pembahasan Instan -->
+                <div id="explanation-box" class="hidden p-4 sm:p-5 rounded-2xl border text-xs md:text-sm space-y-2 transition-all">
+                    <!-- Pembahasan diisi via JavaScript -->
+                </div>
+
+                <!-- Tombol Navigasi Bawah -->
+                <div class="flex items-center justify-between pt-4 border-t border-slate-100">
+                    <button id="prev-btn" onclick="navigateQuestion(-1)" class="px-4 py-2.5 rounded-xl border border-slate-300 font-bold text-slate-600 hover:bg-slate-100 text-xs md:text-sm flex items-center gap-2 transition-all active:scale-95">
+                        <i class="fa-solid fa-arrow-left"></i> Sebelumnya
+                    </button>
+
+                    <button id="next-btn" onclick="navigateQuestion(1)" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs md:text-sm transition-all shadow-md flex items-center gap-2 active:scale-95">
+                        Selanjutnya <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= KOLOM KANAN: NAVIGASI NOMOR & RINGKASAN (LG: 4 COLS) ================= -->
+        <section class="lg:col-span-4 space-y-5">
+
+            <!-- Panel Navigasi Nomor Soal -->
+            <div class="bg-white p-5 rounded-3xl border border-indigo-100 card-shadow space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                    <h4 class="font-bold text-slate-800 font-heading text-sm flex items-center gap-2">
+                        <i class="fa-solid fa-border-all text-indigo-600"></i> Navigasi 40 Soal
+                    </h4>
+                    <span id="answered-count" class="text-xs font-bold text-indigo-600 bg-indigo-50 px-2.5 py-0.5 rounded-md">
+                        0/40 Terjawab
+                    </span>
+                </div>
+
+                <!-- Legend Keterangan Warna -->
+                <div class="grid grid-cols-3 gap-1.5 text-[10px] text-center font-bold">
+                    <div class="p-1.5 rounded-lg bg-slate-100 text-slate-600 border border-slate-200">Belum</div>
+                    <div class="p-1.5 rounded-lg bg-emerald-100 text-emerald-800 border border-emerald-300">Benar</div>
+                    <div class="p-1.5 rounded-lg bg-rose-100 text-rose-800 border border-rose-300">Salah</div>
+                </div>
+
+                <!-- Grid Tombol 1 - 40 -->
+                <div id="number-grid" class="grid grid-cols-5 sm:grid-cols-8 lg:grid-cols-5 gap-2 pt-1 max-h-72 overflow-y-auto pr-1 custom-scrollbar">
+                    <!-- Diisi via JavaScript -->
+                </div>
+
+                <!-- Action Reset Kuis -->
+                <div class="pt-3 border-t border-slate-100">
+                    <button onclick="showResetModal()" class="w-full py-2.5 px-3 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs transition-all flex items-center justify-center gap-2 active:scale-95">
+                        <i class="fa-solid fa-rotate-right"></i> Reset & Ulangi Kuis
+                    </button>
+                </div>
+            </div>
+
+            <!-- Panel Ringkasan Kemajuan -->
+            <div class="bg-gradient-to-br from-indigo-900 to-slate-900 text-white p-5 rounded-3xl card-shadow space-y-3">
+                <h4 class="font-bold font-heading text-sm text-indigo-200 flex items-center gap-2">
+                    <i class="fa-solid fa-chart-pie"></i> Ringkasan Nilai
+                </h4>
+                <div class="grid grid-cols-2 gap-3 text-center pt-1">
+                    <div class="bg-white/10 p-3 rounded-2xl border border-white/10">
+                        <span class="text-[10px] text-indigo-300 block font-semibold uppercase">Jawaban Benar</span>
+                        <span id="summary-correct" class="text-xl font-extrabold text-emerald-400">0</span>
+                    </div>
+                    <div class="bg-white/10 p-3 rounded-2xl border border-white/10">
+                        <span class="text-[10px] text-indigo-300 block font-semibold uppercase">Jawaban Salah</span>
+                        <span id="summary-wrong" class="text-xl font-extrabold text-rose-400">0</span>
+                    </div>
+                </div>
+                <div class="bg-white/10 p-3 rounded-2xl border border-white/10 text-center">
+                    <span class="text-[10px] text-indigo-300 block font-semibold uppercase">Nilai Akhir (Skala 100)</span>
+                    <span id="summary-score-100" class="text-3xl font-extrabold text-amber-300">0</span>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Custom Reset Confirmation Modal -->
+    <div id="reset-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-3xl p-6 max-w-sm w-full space-y-4 shadow-xl border border-slate-100 text-center">
+            <div class="w-12 h-12 bg-rose-100 text-rose-600 rounded-full flex items-center justify-center mx-auto text-xl">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <div>
+                <h3 class="font-bold font-heading text-lg text-slate-800">Reset Kuis?</h3>
+                <p class="text-xs text-slate-500 mt-1 leading-relaxed">Apakah kamu yakin ingin mengulang seluruh 40 soal dari awal? Semua jawaban tersimpan akan dihapus.</p>
+            </div>
+            <div class="grid grid-cols-2 gap-3 pt-2">
+                <button onclick="closeResetModal()" class="py-2.5 rounded-xl border border-slate-200 font-bold text-xs text-slate-600 hover:bg-slate-50">Batal</button>
+                <button onclick="confirmResetQuiz()" class="py-2.5 rounded-xl bg-rose-600 text-white font-bold text-xs hover:bg-rose-700 shadow-sm">Ya, Reset</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Finish Modal -->
+    <div id="finish-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-3xl p-6 sm:p-8 max-w-md w-full space-y-5 shadow-2xl border border-indigo-100 text-center">
+            <div class="w-16 h-16 bg-amber-100 text-amber-500 rounded-full flex items-center justify-center mx-auto text-3xl shadow-inner">
+                <i class="fa-solid fa-trophy"></i>
+            </div>
+            <div>
+                <h3 class="font-bold font-heading text-2xl text-indigo-950">Kuis Selesai!</h3>
+                <p class="text-xs text-slate-500 mt-1">Berikut rekap hasil pengerjaan 40 soal faktorisasi aljabar kamu:</p>
+            </div>
+            <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 space-y-3">
+                <div class="text-4xl font-extrabold text-indigo-600" id="modal-final-score">100</div>
+                <div class="text-xs font-bold text-slate-500 uppercase tracking-wider">Nilai Akhir</div>
+                <div class="grid grid-cols-3 gap-2 pt-2 border-t border-slate-200 text-xs">
+                    <div>
+                        <span class="block text-slate-400">Terjawab</span>
+                        <span class="font-bold text-slate-700" id="modal-answered">40/40</span>
+                    </div>
+                    <div>
+                        <span class="block text-emerald-600">Benar</span>
+                        <span class="font-bold text-emerald-700" id="modal-correct">0</span>
+                    </div>
+                    <div>
+                        <span class="block text-rose-600">Salah</span>
+                        <span class="font-bold text-rose-700" id="modal-wrong">0</span>
+                    </div>
+                </div>
+            </div>
+            <div class="grid grid-cols-2 gap-3 pt-1">
+                <button onclick="closeFinishModal()" class="py-2.5 rounded-xl border border-slate-300 font-bold text-xs text-slate-700 hover:bg-slate-50">Tinjau Jawaban</button>
+                <button onclick="closeFinishModal(); showResetModal();" class="py-2.5 rounded-xl bg-indigo-600 text-white font-bold text-xs hover:bg-indigo-700 shadow-md">Ulangi Kuis</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-indigo-100 py-4 text-center text-xs text-slate-500">
+        <p>© 2026 Kuis Interaktif Matematika SMP • Faktorisasi Ekspresi Aljabar (40 Soal)</p>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // Bank Soal (40 Soal Faktorisasi Aljabar - Urut dari Mudah hingga Tersulit)
+        const quizQuestions = [
+            // ================= BAGIAN 1: MUDAH (1 - 8) =================
+            {
+                id: 1,
+                level: "Mudah",
+                topic: "Faktor Konstan",
+                q: "Hasil pemfaktoran dari ekspresi aljabar \\(15p + 45\\) adalah...",
+                options: ["\\(5(3p + 9)\\)", "\\(15(p + 3)\\)", "\\(15(p + 45)\\)", "\\(3(5p + 15)\\)"],
+                correct: 1, // B
+                hint: "Cari FPB terbesar dari bilangan 15 dan 45.",
+                exp: "\\(\\text{FPB}(15, 45) = 15\\). Bagi setiap suku dengan 15: \\(15p \\div 15 = p\\) dan \\(45 \\div 15 = 3\\). Hasilnya: \\(15(p + 3)\\)."
+            },
+            {
+                id: 2,
+                level: "Mudah",
+                topic: "Faktor Konstan",
+                q: "Hasil pemfaktoran dari ekspresi aljabar \\(10x + 25\\) adalah...",
+                options: ["\\(5(2x + 5)\\)", "\\(2(5x + 10)\\)", "\\(5(2x + 25)\\)", "\\(10(x + 5)\\)"],
+                correct: 0, // A
+                hint: "Cari FPB dari angka 10 dan 25.",
+                exp: "\\(\\text{FPB}(10, 25) = 5\\). Bagi tiap suku: \\(10x \\div 5 = 2x\\) dan \\(25 \\div 5 = 5\\). Hasilnya: \\(5(2x + 5)\\)."
+            },
+            {
+                id: 3,
+                level: "Mudah",
+                topic: "Faktor Konstan",
+                q: "Bentuk perkalian faktor dari \\(14y - 21\\) yang benar adalah...",
+                options: ["\\(7(2y - 21)\\)", "\\(14(y - 7)\\)", "\\(7(2y - 3)\\)", "\\(3(4y - 7)\\)"],
+                correct: 2, // C
+                hint: "Cari FPB dari angka 14 dan 21.",
+                exp: "\\(\\text{FPB}(14, 21) = 7\\). Bagi suku-suku dengan 7: \\(14y \\div 7 = 2y\\) dan \\(-21 \\div 7 = -3\\). Hasilnya: \\(7(2y - 3)\\)."
+            },
+            {
+                id: 4,
+                level: "Mudah",
+                topic: "Faktor Konstan 3 Suku",
+                q: "Bentuk sederhana perkalian faktor dari \\(22p - 33q + 44\\) adalah...",
+                options: ["\\(11(2p - 3q - 4)\\)", "\\(11(2p + 3q + 4)\\)", "\\(11(2p - 3q + 4)\\)", "\\(22(p - 1,5q + 2)\\)"],
+                correct: 2, // C
+                hint: "Cari FPB dari bilangan 22, 33, dan 44.",
+                exp: "\\(\\text{FPB}(22, 33, 44) = 11\\). Pembagian suku: \\(22p \\div 11 = 2p\\), \\(-33q \\div 11 = -3q\\), \\(44 \\div 11 = 4\\). Hasilnya: \\(11(2p - 3q + 4)\\)."
+            },
+            {
+                id: 5,
+                level: "Mudah",
+                topic: "Faktor Konstan Trinomial",
+                q: "Faktorkan ekspresi aljabar berikut: \\(5p^2 - 10p + 15\\)",
+                options: ["\\(5(p^2 - 2p + 3)\\)", "\\(5p(p - 2 + 3)\\)", "\\(5(p^2 + 2p - 3)\\)", "\\(15(\\frac{1}{3}p^2 - \\frac{2}{3}p + 1)\\)"],
+                correct: 0, // A
+                hint: "Suku ketiga (15) tidak memiliki variabel \\(p\\), jadi FPB-nya hanya berupa bilangan.",
+                exp: "\\(\\text{FPB}(5, 10, 15) = 5\\). Bagi semua suku dengan 5: \\(5(p^2 - 2p + 3)\\)."
+            },
+            {
+                id: 6,
+                level: "Mudah",
+                topic: "Faktor Konstan 3 Suku",
+                q: "Bentuk faktorisasi dari ekspresi tiga suku \\(6a + 9b - 12c\\) adalah...",
+                options: ["\\(3(2a - 3b + 4c)\\)", "\\(6(a + 3b - 2c)\\)", "\\(3abc(2 + 3 - 4)\\)", "\\(3(2a + 3b - 4c)\\)"],
+                correct: 3, // D
+                hint: "Ketiga suku memiliki variabel berbeda, cari \\(\\text{FPB}(6, 9, 12)\\).",
+                exp: "\\(\\text{FPB}(6, 9, 12) = 3\\). Bagi tiap koefisien dengan 3 sehingga diperoleh \\(3(2a + 3b - 4c)\\)."
+            },
+            {
+                id: 7,
+                level: "Mudah",
+                topic: "Faktor Konstan",
+                q: "Faktorkan bentuk aljabar berikut: \\(12k + 18m\\)",
+                options: ["\\(3(4k + 6m)\\)", "\\(6(2k + 3m)\\)", "\\(12(k + 6m)\\)", "\\(6km(2 + 3)\\)"],
+                correct: 1, // B
+                hint: "Cari faktor persekutuan terbesar (FPB) dari 12 dan 18.",
+                exp: "\\(\\text{FPB}(12, 18) = 6\\). Pembagian suku: \\(12k \\div 6 = 2k\\) dan \\(18m \\div 6 = 3m\\). Hasilnya: \\(6(2k + 3m)\\)."
+            },
+            {
+                id: 8,
+                level: "Mudah",
+                topic: "Faktor Konstan 3 Suku",
+                q: "Hasil pemfaktoran dari bentuk \\(24x - 36y + 48\\) adalah...",
+                options: ["\\(6(4x - 6y + 8)\\)", "\\(12(2x - 3y - 4)\\)", "\\(12(2x - 3y + 4)\\)", "\\(24(x - 1,5y + 2)\\)"],
+                correct: 2, // C
+                hint: "Gunakan FPB terbesar dari 24, 36, dan 48 (bukan hanya 6).",
+                exp: "\\(\\text{FPB}(24, 36, 48) = 12\\). Bagi tiap suku dengan 12 menghasilkan \\(12(2x - 3y + 4)\\)."
+            },
+
+            // ================= BAGIAN 2: MENENGAH BAWAH (9 - 16) =================
+            {
+                id: 9,
+                level: "Menengah Bawah",
+                topic: "Variabel Tunggal",
+                q: "Faktorkan bentuk aljabar berikut: \\(9a^2 + 15a\\)",
+                options: ["\\(3(3a^2 + 5a)\\)", "\\(3a(3a + 5)\\)", "\\(9a(a + 5)\\)", "\\(3a(3a + 15)\\)"],
+                correct: 1, // B
+                hint: "\\(\\text{FPB}(9, 15) = 3\\), dan FPB variabel \\(a^2\\) serta \\(a\\) adalah \\(a\\).",
+                exp: "\\(\\text{FPB Total} = 3a\\). Pembagian suku: \\(9a^2 \\div 3a = 3a\\) dan \\(15a \\div 3a = 5\\). Hasilnya: \\(3a(3a + 5)\\)."
+            },
+            {
+                id: 10,
+                level: "Menengah Bawah",
+                topic: "Variabel Tunggal",
+                q: "Bentuk sederhana faktorisasi dari \\(14x - 28x^2\\) adalah...",
+                options: ["\\(14x(2x - 1)\\)", "\\(14x(1 - 2x)\\)", "\\(7x(2 - 4x)\\)", "\\(14(x - 2x^2)\\)"],
+                correct: 1, // B
+                hint: "Ingat bahwa \\(14x \\div 14x = 1\\) dan posisi suku tetap berurutan.",
+                exp: "\\(\\text{FPB Total} = 14x\\). Pembagian suku: \\(14x \\div 14x = 1\\) dan \\(-28x^2 \\div 14x = -2x\\). Hasilnya: \\(14x(1 - 2x)\\)."
+            },
+            {
+                id: 11,
+                level: "Menengah Bawah",
+                topic: "Variabel Tunggal",
+                q: "Pemfaktoran dari bentuk \\(36m + 24m^2\\) adalah...",
+                options: ["\\(12m(3m + 2)\\)", "\\(6m(6 + 4m)\\)", "\\(12(3m + 2m^2)\\)", "\\(12m(3 + 2m)\\)"],
+                correct: 3, // D
+                hint: "\\(\\text{FPB}(36, 24) = 12\\) dan pangkat terkecil variabel adalah \\(m\\).",
+                exp: "\\(\\text{FPB Total} = 12m\\). Bagi suku: \\(36m \\div 12m = 3\\) dan \\(24m^2 \\div 12m = 2m\\). Hasilnya: \\(12m(3 + 2m)\\)."
+            },
+            {
+                id: 12,
+                level: "Menengah Bawah",
+                topic: "Pangkat Dasar",
+                q: "Hasil dari pemfaktoran bentuk \\(16m^3 - 24m^2\\) adalah...",
+                options: ["\\(4m^2(4m - 6)\\)", "\\(8m(2m^2 - 3m)\\)", "\\(16m^2(m - 2)\\)", "\\(8m^2(2m - 3)\\)"],
+                correct: 3, // D
+                hint: "\\(\\text{FPB}(16, 24) = 8\\). Ambil pangkat terkecil dari \\(m^3\\) dan \\(m^2\\) yaitu \\(m^2\\).",
+                exp: "\\(\\text{FPB Total} = 8m^2\\). Pembagian suku: \\(16m^3 \\div 8m^2 = 2m\\) dan \\(-24m^2 \\div 8m^2 = -3\\). Hasilnya: \\(8m^2(2m - 3)\\)."
+            },
+            {
+                id: 13,
+                level: "Menengah Bawah",
+                topic: "Pangkat Dasar",
+                q: "Bentuk sederhana faktorisasi dari \\(32k^4 + 24k^2\\) adalah...",
+                options: ["\\(8k(4k^3 + 3k)\\)", "\\(8k^2(4k^2 + 3)\\)", "\\(16k^2(2k^2 + 3)\\)", "\\(8k^4(4 + 3)\\)"],
+                correct: 1, // B
+                hint: "\\(\\text{FPB}(32, 24) = 8\\). Pangkat \\(k\\) terkecil adalah \\(k^2\\).",
+                exp: "\\(\\text{FPB Total} = 8k^2\\). Bagi suku: \\(32k^4 \\div 8k^2 = 4k^2\\) dan \\(24k^2 \\div 8k^2 = 3\\). Hasilnya: \\(8k^2(4k^2 + 3)\\)."
+            },
+            {
+                id: 14,
+                level: "Menengah Bawah",
+                topic: "Trinomial Variabel",
+                q: "Faktorkan bentuk aljabar berikut: \\(14x^3 - 21x^2 + 7x\\)",
+                options: ["\\(7(2x^3 - 3x^2 + x)\\)", "\\(7x(2x^2 - 3x + 1)\\)", "\\(7x(2x^2 - 3x)\\)", "\\(14x(x^2 - 2x + 1)\\)"],
+                correct: 1, // B
+                hint: "Jangan lupa bahwa \\(7x \\div 7x = 1\\), bukan \\(0\\)!",
+                exp: "\\(\\text{FPB Total} = 7x\\). Pembagian: \\(14x^3 \\div 7x = 2x^2\\), \\(-21x^2 \\div 7x = -3x\\), \\(7x \\div 7x = 1\\). Hasil: \\(7x(2x^2 - 3x + 1)\\)."
+            },
+            {
+                id: 15,
+                level: "Menengah Bawah",
+                topic: "Trinomial Variabel",
+                q: "Faktorkan bentuk aljabar berikut: \\(9x^3 + 18x^2 - 27x\\)",
+                options: ["\\(9x^2(x + 2 - 3)\\)", "\\(9(x^3 + 2x^2 - 3x)\\)", "\\(3x(3x^2 + 6x - 9)\\)", "\\(9x(x^2 + 2x - 3)\\)"],
+                correct: 3, // D
+                hint: "\\(\\text{FPB}(9, 18, 27) = 9\\) dan pangkat \\(x\\) terkecil adalah \\(x\\).",
+                exp: "\\(\\text{FPB Total} = 9x\\). Pembagian: \\(9x^3 \\div 9x = x^2\\), \\(18x^2 \\div 9x = 2x\\), \\(-27x \\div 9x = -3\\). Hasil: \\(9x(x^2 + 2x - 3)\\)."
+            },
+            {
+                id: 16,
+                level: "Menengah Bawah",
+                topic: "Trinomial Variabel",
+                q: "Hasil pemfaktoran dari bentuk \\(18y^3 + 12y^2 - 6y\\) adalah...",
+                options: ["\\(6y(3y^2 + 2y - 1)\\)", "\\(6(3y^3 + 2y^2 - y)\\)", "\\(6y(3y^2 + 2y)\\)", "\\(3y(6y^2 + 4y - 2)\\)"],
+                correct: 0, // A
+                hint: "\\(\\text{FPB}(18, 12, 6) = 6\\), FPB variabel adalah \\(y\\), dan \\(-6y \\div 6y = -1\\).",
+                exp: "\\(\\text{FPB Total} = 6y\\). Bagi tiap suku: \\(18y^3 \\div 6y = 3y^2\\), \\(12y^2 \\div 6y = 2y\\), \\(-6y \\div 6y = -1\\). Hasilnya: \\(6y(3y^2 + 2y - 1)\\)."
+            },
+
+            // ================= BAGIAN 3: MENENGAH ATAS (17 - 24) =================
+            {
+                id: 17,
+                level: "Menengah Atas",
+                topic: "Dua Variabel",
+                q: "Bentuk sederhana dari pemfaktoran \\(12xy + 18xz\\) adalah...",
+                options: ["\\(6x(2y + 18z)\\)", "\\(6x(2y + 3z)\\)", "\\(6(2xy + 3xz)\\)", "\\(12x(y + 2z)\\)"],
+                correct: 1, // B
+                hint: "\\(\\text{FPB}(12, 18) = 6\\) dan variabel yang ada di kedua suku adalah \\(x\\).",
+                exp: "\\(\\text{FPB Total} = 6x\\). Pembagian suku: \\(12xy \\div 6x = 2y\\) dan \\(18xz \\div 6x = 3z\\). Hasilnya: \\(6x(2y + 3z)\\)."
+            },
+            {
+                id: 18,
+                level: "Menengah Atas",
+                topic: "Dua Variabel",
+                q: "Faktorkan bentuk aljabar berikut: \\(20p^2q - 15pq^2\\)",
+                options: ["\\(5p(4pq - 3q)\\)", "\\(10pq(2p - 3q)\\)", "\\(5pq(4p - 3q)\\)", "\\(5pq(4p + 3q)\\)"],
+                correct: 2, // C
+                hint: "\\(\\text{FPB}(20, 15) = 5\\). Pangkat terkecil variabel \\(p\\) dan \\(q\\) adalah \\(pq\\).",
+                exp: "\\(\\text{FPB Total} = 5pq\\). Pembagian suku: \\(20p^2q \\div 5pq = 4p\\) dan \\(-15pq^2 \\div 5pq = -3q\\). Hasilnya: \\(5pq(4p - 3q)\\)."
+            },
+            {
+                id: 19,
+                level: "Menengah Atas",
+                topic: "Dua Variabel",
+                q: "Faktorkan ekspresi aljabar berikut: \\(27m^2n - 18mn^2\\)",
+                options: ["\\(9m^2n^2(3m - 2n)\\)", "\\(9mn(3m + 2n)\\)", "\\(9mn(3m - 2n)\\)", "\\(3mn(9m - 6n)\\)"],
+                correct: 2, // C
+                hint: "\\(\\text{FPB}(27, 18) = 9\\). Variabel persekutuan pangkat terkecil adalah \\(mn\\).",
+                exp: "\\(\\text{FPB Total} = 9mn\\). Bagi suku: \\(27m^2n \\div 9mn = 3m\\) dan \\(-18mn^2 \\div 9mn = -2n\\). Hasilnya: \\(9mn(3m - 2n)\\)."
+            },
+            {
+                id: 20,
+                level: "Menengah Atas",
+                topic: "Koefisien 1",
+                q: "Pemfaktoran dari \\(x^3y + xy^3\\) adalah...",
+                options: ["\\(xy(x + y)\\)", "\\(xy(x^2 + y^2)\\)", "\\(x^2y^2(x + y)\\)", "\\(xy(x^2 - y^2)\\)"],
+                correct: 1, // B
+                hint: "Ambil pangkat terkecil dari \\(x\\) dan \\(y\\) yaitu \\(xy\\), lalu kurangkan pangkatnya.",
+                exp: "\\(\\text{FPB} = xy\\). Bagi suku: \\(x^3y \\div xy = x^2\\) dan \\(xy^3 \\div xy = y^2\\). Hasilnya: \\(xy(x^2 + y^2)\\)."
+            },
+            {
+                id: 21,
+                level: "Menengah Atas",
+                topic: "Pangkat Campuran",
+                q: "Hasil dari pemfaktoran \\(8x^3y^2 + 12x^2y^3\\) adalah...",
+                options: ["\\(4x^2y^2(2x + 3y)\\)", "\\(4xy(2x^2 + 3y^2)\\)", "\\(8x^2y^2(x + 2y)\\)", "\\(4x^3y^3(2 + 3)\\)"],
+                correct: 0, // A
+                hint: "\\(\\text{FPB}(8, 12) = 4\\). Pangkat terkecil untuk \\(x\\) dan \\(y\\) adalah \\(x^2y^2\\).",
+                exp: "\\(\\text{FPB Total} = 4x^2y^2\\). Pembagian suku: \\(8x^3y^2 \\div 4x^2y^2 = 2x\\) dan \\(12x^2y^3 \\div 4x^2y^2 = 3y\\). Hasilnya: \\(4x^2y^2(2x + 3y)\\)."
+            },
+            {
+                id: 22,
+                level: "Menengah Atas",
+                topic: "Pangkat Campuran",
+                q: "Hasil dari pemfaktoran \\(21u^3v^2 - 14u^2v^3\\) adalah...",
+                options: ["\\(7uv(3u^2v - 2uv^2)\\)", "\\(14u^2v^2(1,5u - v)\\)", "\\(7u^3v^3(3 - 2)\\)", "\\(7u^2v^2(3u - 2v)\\)"],
+                correct: 3, // D
+                hint: "\\(\\text{FPB}(21, 14) = 7\\). Pangkat \\(u\\) dan \\(v\\) terkecil berturut-turut \\(u^2\\) dan \\(v^2\\).",
+                exp: "\\(\\text{FPB Total} = 7u^2v^2\\). Bagi suku: \\(21u^3v^2 \\div 7u^2v^2 = 3u\\) dan \\(-14u^2v^3 \\div 7u^2v^2 = -2v\\). Hasilnya: \\(7u^2v^2(3u - 2v)\\)."
+            },
+            {
+                id: 23,
+                level: "Menengah Atas",
+                topic: "Trinomial 2 Variabel",
+                q: "Faktorkan bentuk aljabar berikut: \\(10a^2b + 15ab^2 - 20ab\\)",
+                options: ["\\(5ab(2a + 3b - 4)\\)", "\\(5a(2ab + 3b^2 - 4b)\\)", "\\(5ab(2a + 3b + 4)\\)", "\\(10ab(a + 1,5b - 2)\\)"],
+                correct: 0, // A
+                hint: "\\(\\text{FPB}(10, 15, 20) = 5\\) dan semua suku memuat faktor \\(ab\\).",
+                exp: "\\(\\text{FPB Total} = 5ab\\). Bagi tiap suku: \\(10a^2b \\div 5ab = 2a\\), \\(15ab^2 \\div 5ab = 3b\\), \\(-20ab \\div 5ab = -4\\). Hasilnya: \\(5ab(2a + 3b - 4)\\)."
+            },
+            {
+                id: 24,
+                level: "Menengah Atas",
+                topic: "Trinomial 2 Variabel",
+                q: "Faktorkan bentuk aljabar berikut: \\(24p^2q + 36pq^2 - 12pq\\)",
+                options: ["\\(12pq(2p + 3q - 1)\\)", "\\(6pq(4p + 6q - 2)\\)", "\\(12pq(2p + 3q)\\)", "\\(12p(2pq + 3q^2 - q)\\)"],
+                correct: 0, // A
+                hint: "\\(\\text{FPB}(24, 36, 12) = 12\\) dan \\(-12pq \\div 12pq = -1\\).",
+                exp: "\\(\\text{FPB Total} = 12pq\\). Pembagian tiap suku: \\(24p^2q \\div 12pq = 2p\\), \\(36pq^2 \\div 12pq = 3q\\), \\(-12pq \\div 12pq = -1\\). Hasilnya: \\(12pq(2p + 3q - 1)\\)."
+            },
+
+            // ================= BAGIAN 4: SULIT (25 - 31) =================
+            {
+                id: 25,
+                level: "Sulit",
+                topic: "Faktor Negatif",
+                q: "Pemfaktoran dari bentuk \\(-18x - 24y\\) dengan mengeluarkan faktor negatif adalah...",
+                options: ["\\(6(-3x - 4y)\\)", "\\(-6(3x - 4y)\\)", "\\(-3(6x + 8y)\\)", "\\(-6(3x + 4y)\\)"],
+                correct: 3, // D
+                hint: "Keluarkan \\(-6\\) sehingga tanda negatif di dalam kurung berubah menjadi positif.",
+                exp: "\\(\\text{FPB} = -6\\). Bagi suku: \\(-18x \\div -6 = 3x\\) dan \\(-24y \\div -6 = +4y\\). Hasilnya: \\(-6(3x + 4y)\\)."
+            },
+            {
+                id: 26,
+                level: "Sulit",
+                topic: "Faktor Negatif",
+                q: "Faktorkan bentuk aljabar berikut: \\(-15a^2b - 25ab^2\\)",
+                options: ["\\(-5ab(3a + 5b)\\)", "\\(-5ab(3a - 5b)\\)", "\\(5ab(-3a + 5b)\\)", "\\(-5a^2b^2(3 + 5)\\)"],
+                correct: 0, // A
+                hint: "Keluarkan FPB negatif terbesar yaitu \\(-5ab\\).",
+                exp: "\\(\\text{FPB Total} = -5ab\\). Bagi suku: \\(-15a^2b \\div -5ab = 3a\\) dan \\(-25ab^2 \\div -5ab = +5b\\). Hasilnya: \\(-5ab(3a + 5b)\\)."
+            },
+            {
+                id: 27,
+                level: "Sulit",
+                topic: "Faktor Positif-Negatif",
+                q: "Bentuk faktorisasi dari \\(-8x^2 + 12x\\) jika faktor persekutuan pertama positif adalah...",
+                options: ["\\(-4x(2x + 3)\\)", "\\(2x(-4x + 6)\\)", "\\(4x(-2x + 3)\\)", "\\(4(-2x^2 + 3x)\\)"],
+                correct: 2, // C
+                hint: "Keluarkan \\(+4x\\), maka suku pertama di dalam kurung tetap bertanda negatif.",
+                exp: "FPB positif = \\(4x\\). Bagi suku: \\(-8x^2 \\div 4x = -2x\\) dan \\(12x \\div 4x = 3\\). Hasilnya: \\(4x(-2x + 3)\\)."
+            },
+            {
+                id: 28,
+                level: "Sulit",
+                topic: "Faktor Negatif",
+                q: "Pemfaktoran dari \\(-20a^2 + 30ab\\) dengan mengeluarkan faktor \\(-10a\\) adalah...",
+                options: ["\\(-10a(2a - 3b)\\)", "\\(-10a(2a + 3b)\\)", "\\(10a(-2a + 3b)\\)", "\\(-10a^2(2 - 3b)\\)"],
+                correct: 0, // A
+                hint: "Hati-hati pada tanda: positif dibagi negatif menghasilkan negatif (\\(+30ab \\div -10a = -3b\\)).",
+                exp: "\\(\\text{FPB} = -10a\\). Bagi suku: \\(-20a^2 \\div -10a = 2a\\) dan \\(+30ab \\div -10a = -3b\\). Hasilnya: \\(-10a(2a - 3b)\\)."
+            },
+            {
+                id: 29,
+                level: "Sulit",
+                topic: "Trinomial Negatif",
+                q: "Faktorkan bentuk aljabar berikut: \\(-12x^3 - 16x^2 - 20x\\)",
+                options: ["\\(-4x(3x^2 + 4x + 5)\\)", "\\(-4x(3x^2 - 4x - 5)\\)", "\\(-4(3x^3 + 4x^2 + 5x)\\)", "\\(4x(-3x^2 + 4x + 5)\\)"],
+                correct: 0, // A
+                hint: "Keluarkan faktor negatif \\(-4x\\), semua suku negatif menjadi positif di dalam kurung.",
+                exp: "\\(\\text{FPB Total} = -4x\\). Pembagian: \\(-12x^3 \\div -4x = 3x^2\\), \\(-16x^2 \\div -4x = +4x\\), \\(-20x \\div -4x = +5\\). Hasil: \\(-4x(3x^2 + 4x + 5)\\)."
+            },
+            {
+                id: 30,
+                level: "Sulit",
+                topic: "Trinomial Negatif",
+                q: "Bentuk pemfaktoran dari \\(-18m^2n + 27mn^2 - 9mn\\) dengan mengeluarkan faktor negatif adalah...",
+                options: ["\\(-9mn(2m - 3n + 1)\\)", "\\(-9mn(2m + 3n - 1)\\)", "\\(9mn(-2m + 3n - 1)\\)", "\\(-9mn(2m - 3n - 1)\\)"],
+                correct: 0, // A
+                hint: "Keluarkan \\(-9mn\\). Perhatikan perubahan tanda pada setiap suku!",
+                exp: "\\(\\text{FPB} = -9mn\\). Pembagian: \\(-18m^2n \\div -9mn = 2m\\), \\(+27mn^2 \\div -9mn = -3n\\), \\(-9mn \\div -9mn = +1\\). Hasil: \\(-9mn(2m - 3n + 1)\\)."
+            },
+            {
+                id: 31,
+                level: "Sulit",
+                topic: "Trinomial Negatif",
+                q: "Faktorkan bentuk aljabar berikut: \\(-14x^2y - 21xy^2 + 7xy\\)",
+                options: ["\\(-7xy(2x + 3y - 1)\\)", "\\(-7xy(2x - 3y + 1)\\)", "\\(7xy(-2x - 3y + 1)\\)", "\\(-7x^2y^2(2 + 3 - 1)\\)"],
+                correct: 0, // A
+                hint: "Keluarkan faktor \\(-7xy\\), suku terakhir \\(+7xy \\div -7xy = -1\\).",
+                exp: "\\(\\text{FPB} = -7xy\\). Pembagian: \\(-14x^2y \\div -7xy = 2x\\), \\(-21xy^2 \\div -7xy = +3y\\), \\(+7xy \\div -7xy = -1\\). Hasil: \\(-7xy(2x + 3y - 1)\\)."
+            },
+
+            // ================= BAGIAN 5: TERSULIT / HOTS (32 - 40) =================
+            {
+                id: 32,
+                level: "Tersulit (HOTS)",
+                topic: "Tiga Variabel Selektif",
+                q: "Bentuk pemfaktoran dari \\(8abc + 12ab - 16bc\\) adalah...",
+                options: ["\\(4ab(2c + 3 - 4c)\\)", "\\(4(2abc + 3ab - 4bc)\\)", "\\(4b(2ac + 3a - 4c)\\)", "\\(8b(ac + 1,5a - 2c)\\)"],
+                correct: 2, // C
+                hint: "Periksa huruf apa yang muncul di KETIGA suku sekaligus. Hanya huruf \\(b\\)!",
+                exp: "\\(\\text{FPB}(8, 12, 16) = 4\\). Variabel persekutuan di ketiga suku hanya \\(b\\), jadi \\(\\text{FPB Total} = 4b\\). Hasilnya: \\(4b(2ac + 3a - 4c)\\)."
+            },
+            {
+                id: 33,
+                level: "Tersulit (HOTS)",
+                topic: "Pangkat Tinggi",
+                q: "Hasil pemfaktoran bentuk \\(18a^4b^2 - 27a^2b^4\\) adalah...",
+                options: ["\\(9a^4b^4(\\frac{2}{b^2} - \\frac{3}{a^2})\\)", "\\(9ab(2a^3b - 3ab^3)\\)", "\\(9a^2b^2(2a^2 - 3b^2)\\)", "\\(18a^2b^2(a^2 - 1,5b^2)\\)"],
+                correct: 2, // C
+                hint: "\\(\\text{FPB}(18, 27) = 9\\). Pangkat terkecil \\(a\\) dan \\(b\\) adalah \\(a^2b^2\\).",
+                exp: "\\(\\text{FPB Total} = 9a^2b^2\\). Bagi suku: \\(18a^4b^2 \\div 9a^2b^2 = 2a^2\\) dan \\(-27a^2b^4 \\div 9a^2b^2 = -3b^2\\). Hasilnya: \\(9a^2b^2(2a^2 - 3b^2)\\)."
+            },
+            {
+                id: 34,
+                level: "Tersulit (HOTS)",
+                topic: "Pangkat Tinggi",
+                q: "Hasil dari pemfaktoran \\(25x^5y^3 - 15x^3y^5\\) adalah...",
+                options: ["\\(5x^5y^5(\\frac{5}{y^2} - \\frac{3}{x^2})\\)", "\\(5x^3y^3(5x^2 - 3y^2)\\)", "\\(5xy(5x^4y^2 - 3x^2y^4)\\)", "\\(15x^3y^3(1,6x^2 - y^2)\\)"],
+                correct: 1, // B
+                hint: "Pangkat \\(x\\) terkecil = \\(x^3\\), pangkat \\(y\\) terkecil = \\(y^3\\).",
+                exp: "\\(\\text{FPB Total} = 5x^3y^3\\). Bagi suku: \\(25x^5y^3 \\div 5x^3y^3 = 5x^2\\) dan \\(-15x^3y^5 \\div 5x^3y^3 = -3y^2\\). Hasilnya: \\(5x^3y^3(5x^2 - 3y^2)\\)."
+            },
+            {
+                id: 35,
+                level: "Tersulit (HOTS)",
+                topic: "Trinomial Pangkat Tinggi",
+                q: "Bentuk faktorisasi dari \\(16x^4y^2 - 24x^3y^3 + 8x^2y^4\\) adalah...",
+                options: ["\\(8xy(2x^3y - 3x^2y^2 + xy^3)\\)", "\\(4x^2y^2(4x^2 - 6xy + 2y^2)\\)", "\\(8x^4y^4(2 - 3 + 1)\\)", "\\(8x^2y^2(2x^2 - 3xy + y^2)\\)"],
+                correct: 3, // D
+                hint: "FPB angka = \\(8\\), pangkat \\(x\\) terkecil = \\(x^2\\), pangkat \\(y\\) terkecil = \\(y^2\\).",
+                exp: "\\(\\text{FPB Total} = 8x^2y^2\\). Pembagian tiap suku: \\(2x^2\\), \\(-3xy\\), dan \\(+y^2\\). Hasilnya: \\(8x^2y^2(2x^2 - 3xy + y^2)\\)."
+            },
+            {
+                id: 36,
+                level: "Tersulit (HOTS)",
+                topic: "Tiga Variabel Berpangkat",
+                q: "Bentuk sederhana perkalian faktor dari \\(16p^3q^2r + 24p^2q^3r^2\\) adalah...",
+                options: ["\\(8pq(2p^2q + 3pq^2r^2)\\)", "\\(16p^2q^2r(p + 1,5qr)\\)", "\\(8p^2q^2r(2p + 3qr)\\)", "\\(8p^3q^3r^2(\\frac{2}{q} + \\frac{3}{p})\\)"],
+                correct: 2, // C
+                hint: "Pangkat terkecil masing-masing variabel: \\(p^2\\), \\(q^2\\), dan \\(r^1\\).",
+                exp: "\\(\\text{FPB Total} = 8p^2q^2r\\). Pembagian: \\(16p^3q^2r \\div 8p^2q^2r = 2p\\) dan \\(24p^2q^3r^2 \\div 8p^2q^2r = 3qr\\). Hasilnya: \\(8p^2q^2r(2p + 3qr)\\)."
+            },
+            {
+                id: 37,
+                level: "Tersulit (HOTS)",
+                topic: "Trinomial 3 Variabel",
+                q: "Faktorkan ekspresi aljabar berikut: \\(36a^4b^3c^2 - 24a^3b^4c^3 + 12a^2b^3c^2\\)",
+                options: ["\\(12a^2b^3c^2(3a^2 - 2abc + 1)\\)", "\\(12a^2b^3c^2(3a^2b - 2abc + 1)\\)", "\\(6a^2b^3c^2(6a^2 - 4abc + 2)\\)", "\\(12a^2b^3c^2(3a^2 - 2bc + 1)\\)"],
+                correct: 0, // A
+                hint: "FPB seluruh suku sama persis dengan suku ketiga (\\(12a^2b^3c^2\\)), sehingga suku terakhir menjadi \\(+1\\).",
+                exp: "\\(\\text{FPB Total} = 12a^2b^3c^2\\). Pembagian: \\(36a^4b^3c^2 \\div 12a^2b^3c^2 = 3a^2\\), \\(-24a^3b^4c^3 \\div 12a^2b^3c^2 = -2abc\\), dan \\(12a^2b^3c^2 \\div 12a^2b^3c^2 = 1\\)."
+            },
+            {
+                id: 38,
+                level: "Tersulit (HOTS)",
+                topic: "Trinomial 3 Variabel",
+                q: "Hasil pemfaktoran dari bentuk \\(45x^4y^2z^3 - 30x^3y^4z^2 - 15x^2y^3z^3\\) adalah...",
+                options: ["\\(15x^2y^2z^2(3x^2z - 2xy^2 - yz)\\)", "\\(15x^2y^2z^2(3x^2z - 2xy^2 + yz)\\)", "\\(15x^2y^2z^2(3x^2 - 2xy^2z - yz)\\)", "\\(5x^2y^2z^2(9x^2z - 6xy^2 - 3yz)\\)"],
+                correct: 0, // A
+                hint: "\\(\\text{FPB}(45, 30, 15) = 15\\). Pangkat terkecil \\(x, y, z\\) semuanya pangkat 2 (\\(x^2y^2z^2\\)).",
+                exp: "\\(\\text{FPB Total} = 15x^2y^2z^2\\). Pembagian tiap suku: \\(3x^2z\\), \\(-2xy^2\\), dan \\(-yz\\). Hasilnya: \\(15x^2y^2z^2(3x^2z - 2xy^2 - yz)\\)."
+            },
+            {
+                id: 39,
+                level: "Tersulit (HOTS)",
+                topic: "Negatif & 3 Variabel",
+                q: "Bentuk pemfaktoran dari \\(-28p^4q^3r^2 + 42p^3q^4r^3 - 14p^2q^3r^4\\) dengan mengeluarkan faktor negatif terbesar adalah...",
+                options: ["\\(-14p^2q^3r^2(2p^2 - 3pqr + r^2)\\)", "\\(-14p^2q^3r^2(2p^2 + 3pqr - r^2)\\)", "\\(-14p^2q^3r^2(2p^2 - 3pqr - r^2)\\)", "\\(14p^2q^3r^2(-2p^2 + 3pqr - r^2)\\)"],
+                correct: 0, // A
+                hint: "\\(\\text{FPB Total} = -14p^2q^3r^2\\). Perhatikan tanda setiap suku dibalik karena dibagi bilangan negatif.",
+                exp: "\\(\\text{FPB} = -14p^2q^3r^2\\). Pembagian: \\(-28p^4q^3r^2 \\div \\text{FPB} = 2p^2\\), \\(+42p^3q^4r^3 \\div \\text{FPB} = -3pqr\\), \\(-14p^2q^3r^4 \\div \\text{FPB} = +r^2\\)."
+            },
+            {
+                id: 40,
+                level: "Tersulit (HOTS)",
+                topic: "Trinomial 3 Variabel Kompleks",
+                q: "Faktorkan ekspresi aljabar berikut: \\(30a^5b^2c^4 - 45a^3b^4c^3 + 60a^4b^3c^2\\)",
+                options: ["\\(15a^3b^2c^2(2a^2c^2 - 3b^2c + 4ab)\\)", "\\(15a^3b^2c^2(2a^2c^2 - 3ab^2c + 4ab)\\)", "\\(15a^3b^2c^2(2a^2c - 3b^2c + 4ab)\\)", "\\(5a^3b^2c^2(6a^2c^2 - 9b^2c + 12ab)\\)"],
+                correct: 0, // A
+                hint: "\\(\\text{FPB}(30, 45, 60) = 15\\). Pangkat terkecil \\(a = a^3\\), \\(b = b^2\\), dan \\(c = c^2\\).",
+                exp: "\\(\\text{FPB Total} = 15a^3b^2c^2\\). Pembagian suku: \\(30a^5b^2c^4 \\div \\text{FPB} = 2a^2c^2\\), \\(-45a^3b^4c^3 \\div \\text{FPB} = -3b^2c\\), \\(+60a^4b^3c^2 \\div \\text{FPB} = 4ab\\)."
+            }
+        ];
+
+        // Global State Application
+        let currentIndex = 0;
+        let userAnswers = {}; // { questionIndex: chosenOptionIndex }
+        const STORAGE_KEY = "ALJABAR_QUIZ_40_SOAL_STATE_V1";
+
+        // Helper Render KaTeX Math dengan aman
+        function renderMathInElementSafely(element) {
+            if (window.renderMathInElement) {
+                window.renderMathInElement(element, {
+                    delimiters: [
+                        {left: "\\(", right: "\\)", display: false},
+                        {left: "\\[", right: "\\]", display: true}
+                    ],
+                    throwOnError: false
+                });
+            }
+        }
+
+        // Load State dari LocalStorage saat halaman dimuat/reload
+        function loadSavedState() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    userAnswers = parsed.userAnswers || {};
+                    if (typeof parsed.currentIndex === 'number' && parsed.currentIndex >= 0 && parsed.currentIndex < quizQuestions.length) {
+                        currentIndex = parsed.currentIndex;
+                    }
+                }
+            } catch (e) {
+                console.error("Gagal membaca state dari localStorage", e);
+            }
+        }
+
+        // Save State ke LocalStorage secara instan setiap ada perubahan
+        function saveState() {
+            try {
+                const stateData = {
+                    userAnswers: userAnswers,
+                    currentIndex: currentIndex,
+                    lastUpdated: Date.now()
+                };
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(stateData));
+                
+                // Update badge status tersimpan
+                const saveBadge = document.getElementById('save-status');
+                const saveText = document.getElementById('save-status-text');
+                if (saveBadge && saveText) {
+                    saveBadge.classList.remove('hidden');
+                    saveText.innerText = "Tersimpan Lokal ✓";
+                }
+            } catch (e) {
+                console.error("Gagal menyimpan state ke localStorage", e);
+            }
+        }
+
+        // Atur warna badge tingkat kesulitan
+        function updateLevelBadge(level) {
+            const badge = document.getElementById('level-badge');
+            badge.innerText = `Level: ${level}`;
+            
+            badge.className = "text-xs font-bold px-2.5 py-1 rounded-lg border ";
+            if (level === "Mudah") {
+                badge.className += "bg-emerald-50 text-emerald-700 border-emerald-200";
+            } else if (level === "Menengah Bawah") {
+                badge.className += "bg-teal-50 text-teal-700 border-teal-200";
+            } else if (level === "Menengah Atas") {
+                badge.className += "bg-sky-50 text-sky-700 border-sky-200";
+            } else if (level === "Sulit") {
+                badge.className += "bg-amber-50 text-amber-700 border-amber-200";
+            } else {
+                badge.className += "bg-rose-50 text-rose-700 border-rose-200";
+            }
+        }
+
+        // Render Halaman Utama Soal
+        function renderCurrentQuestion() {
+            const q = quizQuestions[currentIndex];
+            const isAnswered = userAnswers.hasOwnProperty(currentIndex);
+            const userChoice = userAnswers[currentIndex];
+
+            // Header info
+            document.getElementById('question-badge').innerText = `Soal ${currentIndex + 1} dari ${quizQuestions.length}`;
+            updateLevelBadge(q.level);
+            document.getElementById('topic-tag').innerText = q.topic;
+            document.getElementById('question-text').innerHTML = q.q;
+
+            // Render Option Buttons
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+
+            q.options.forEach((optText, optIdx) => {
+                const btn = document.createElement('button');
+                let btnStyle = "border-slate-200 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-300 text-slate-800 cursor-pointer active:scale-[0.99]";
+                let iconHTML = '';
+
+                if (isAnswered) {
+                    btn.disabled = true;
+                    if (optIdx === q.correct) {
+                        btnStyle = "border-emerald-500 bg-emerald-100/90 text-emerald-950 font-bold shadow-sm";
+                        iconHTML = '<i class="fa-solid fa-circle-check text-emerald-600 text-lg shrink-0"></i>';
+                    } else if (optIdx === userChoice) {
+                        btnStyle = "border-rose-500 bg-rose-100/90 text-rose-950 font-bold shadow-sm";
+                        iconHTML = '<i class="fa-solid fa-circle-xmark text-rose-600 text-lg shrink-0"></i>';
+                    } else {
+                        btnStyle = "border-slate-200 bg-slate-50 opacity-45";
+                    }
+                }
+
+                btn.className = `w-full text-left p-3.5 rounded-2xl border transition-all flex items-center justify-between gap-3 font-semibold text-xs md:text-sm ${btnStyle}`;
+                btn.onclick = () => selectAnswer(optIdx);
+
+                btn.innerHTML = `
+                    <div class="flex items-center space-x-3">
+                        <span class="w-7 h-7 rounded-lg bg-white border border-slate-300 flex items-center justify-center text-xs font-bold text-slate-700 shrink-0 shadow-2xs">
+                            ${String.fromCharCode(65 + optIdx)}
+                        </span>
+                        <span class="leading-relaxed">${optText}</span>
+                    </div>
+                    ${iconHTML}
+                `;
+                optionsContainer.appendChild(btn);
+            });
+
+            // Render Feedback Box langsung ketika sudah dijawab
+            const expBox = document.getElementById('explanation-box');
+            if (isAnswered) {
+                const isCorrect = userChoice === q.correct;
+                expBox.classList.remove('hidden');
+                
+                if (isCorrect) {
+                    expBox.className = "p-4 sm:p-5 rounded-2xl border bg-emerald-50 border-emerald-200 text-emerald-900 text-xs md:text-sm space-y-1.5";
+                    expBox.innerHTML = `
+                        <div class="font-bold flex items-center gap-2 text-emerald-800 text-sm">
+                            <i class="fa-solid fa-circle-check text-emerald-600 text-base"></i> Jawaban Kamu Benar!
+                        </div>
+                        <p class="leading-relaxed text-emerald-950"><strong>Pembahasan:</strong> ${q.exp}</p>
+                    `;
+                } else {
+                    const correctLetter = String.fromCharCode(65 + q.correct);
+                    expBox.className = "p-4 sm:p-5 rounded-2xl border bg-rose-50 border-rose-200 text-rose-900 text-xs md:text-sm space-y-1.5";
+                    expBox.innerHTML = `
+                        <div class="font-bold flex items-center gap-2 text-rose-800 text-sm">
+                            <i class="fa-solid fa-circle-xmark text-rose-600 text-base"></i> Jawaban Kurang Tepat (Jawaban Benar: ${correctLetter})
+                        </div>
+                        <p class="leading-relaxed text-rose-950"><strong>Pembahasan:</strong> ${q.exp}</p>
+                    `;
+                }
+            } else {
+                expBox.classList.add('hidden');
+            }
+
+            // Update state tombol Prev/Next
+            const prevBtn = document.getElementById('prev-btn');
+            prevBtn.disabled = currentIndex === 0;
+            prevBtn.classList.toggle('opacity-40', currentIndex === 0);
+            prevBtn.classList.toggle('pointer-events-none', currentIndex === 0);
+
+            const nextBtn = document.getElementById('next-btn');
+            if (currentIndex === quizQuestions.length - 1) {
+                nextBtn.innerHTML = `Lihat Hasil Akhir <i class="fa-solid fa-flag-checkered"></i>`;
+                nextBtn.onclick = () => showFinishModal();
+            } else {
+                nextBtn.innerHTML = `Selanjutnya <i class="fa-solid fa-arrow-right"></i>`;
+                nextBtn.onclick = () => navigateQuestion(1);
+            }
+
+            renderGrid();
+            updateScores();
+
+            // Format formula matematika KaTeX
+            renderMathInElementSafely(document.querySelector('main'));
+        }
+
+        // Pilih Jawaban
+        function selectAnswer(optIdx) {
+            if (userAnswers.hasOwnProperty(currentIndex)) return; // Kunci jawaban jika sudah dipilih
+
+            userAnswers[currentIndex] = optIdx;
+            
+            // Efek Confetti ringan jika benar
+            if (optIdx === quizQuestions[currentIndex].correct && typeof confetti === 'function') {
+                confetti({
+                    particleCount: 30,
+                    spread: 55,
+                    origin: { y: 0.7 }
+                });
+            }
+
+            saveState();
+            renderCurrentQuestion();
+        }
+
+        // Navigasi Soal (Prev/Next)
+        function navigateQuestion(direction) {
+            const target = currentIndex + direction;
+            if (target >= 0 && target < quizQuestions.length) {
+                currentIndex = target;
+                saveState();
+                renderCurrentQuestion();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        // Jump ke Soal Nomor Tertentu dari Grid
+        function jumpToQuestion(idx) {
+            currentIndex = idx;
+            saveState();
+            renderCurrentQuestion();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Render Grid Navigasi 1-40
+        function renderGrid() {
+            const gridContainer = document.getElementById('number-grid');
+            gridContainer.innerHTML = '';
+
+            quizQuestions.forEach((q, idx) => {
+                const btn = document.createElement('button');
+                const isAnswered = userAnswers.hasOwnProperty(idx);
+                const userChoice = userAnswers[idx];
+                const isCurrent = idx === currentIndex;
+
+                let btnClass = "border-slate-200 bg-slate-50 text-slate-700 hover:bg-indigo-50 hover:border-indigo-300";
+
+                if (isAnswered) {
+                    if (userChoice === q.correct) {
+                        btnClass = "nav-btn-correct font-bold";
+                    } else {
+                        btnClass = "nav-btn-wrong font-bold";
+                    }
+                }
+
+                if (isCurrent) {
+                    btnClass += " ring-2 ring-indigo-600 ring-offset-1 font-extrabold";
+                }
+
+                btn.className = `h-9 rounded-xl border text-xs flex items-center justify-center transition-all ${btnClass}`;
+                btn.innerText = idx + 1;
+                btn.title = `Soal ${idx + 1} (${q.level})`;
+                btn.onclick = () => jumpToQuestion(idx);
+
+                gridContainer.appendChild(btn);
+            });
+        }
+
+        // Update Skor & Ringkasan Nilai
+        function updateScores() {
+            let correctCount = 0;
+            let wrongCount = 0;
+            const answeredKeys = Object.keys(userAnswers);
+
+            answeredKeys.forEach(qIdx => {
+                if (userAnswers[qIdx] === quizQuestions[qIdx].correct) {
+                    correctCount++;
+                } else {
+                    wrongCount++;
+                }
+            });
+
+            const answeredTotal = answeredKeys.length;
+            const score100 = Math.round((correctCount / quizQuestions.length) * 100);
+
+            // Header & Side Panel Update
+            document.getElementById('header-score').innerText = `${correctCount} / ${quizQuestions.length}`;
+            document.getElementById('answered-count').innerText = `${answeredTotal}/${quizQuestions.length} Terjawab`;
+            document.getElementById('summary-correct').innerText = correctCount;
+            document.getElementById('summary-wrong').innerText = wrongCount;
+            document.getElementById('summary-score-100').innerText = score100;
+
+            // Selebrasi otomatis jika seluruh 40 soal selesai dijawab
+            if (answeredTotal === quizQuestions.length && !window.celebrated) {
+                window.celebrated = true;
+                if (typeof confetti === 'function') {
+                    confetti({
+                        particleCount: 120,
+                        spread: 100,
+                        origin: { y: 0.5 }
+                    });
+                }
+            }
+        }
+
+        // Finish Modal Handler
+        function showFinishModal() {
+            let correctCount = 0;
+            let wrongCount = 0;
+            const answeredKeys = Object.keys(userAnswers);
+
+            answeredKeys.forEach(qIdx => {
+                if (userAnswers[qIdx] === quizQuestions[qIdx].correct) {
+                    correctCount++;
+                } else {
+                    wrongCount++;
+                }
+            });
+
+            const score100 = Math.round((correctCount / quizQuestions.length) * 100);
+            document.getElementById('modal-final-score').innerText = score100;
+            document.getElementById('modal-answered').innerText = `${answeredKeys.length}/${quizQuestions.length}`;
+            document.getElementById('modal-correct').innerText = correctCount;
+            document.getElementById('modal-wrong').innerText = wrongCount;
+
+            document.getElementById('finish-modal').classList.remove('hidden');
+        }
+
+        function closeFinishModal() {
+            document.getElementById('finish-modal').classList.add('hidden');
+        }
+
+        // Reset Modal Handler
+        function showResetModal() {
+            document.getElementById('reset-modal').classList.remove('hidden');
+        }
+
+        function closeResetModal() {
+            document.getElementById('reset-modal').classList.add('hidden');
+        }
+
+        // Reset Kuis
+        function confirmResetQuiz() {
+            userAnswers = {};
+            currentIndex = 0;
+            window.celebrated = false;
+            try {
+                localStorage.removeItem(STORAGE_KEY);
+            } catch (e) {}
+            closeResetModal();
+            renderCurrentQuestion();
+        }
+
+        // Pantau status koneksi internet (Online / Offline)
+        function updateOnlineStatus() {
+            const banner = document.getElementById('offline-banner');
+            if (!navigator.onLine) {
+                banner.classList.remove('hidden');
+            } else {
+                banner.classList.add('hidden');
+            }
+        }
+
+        window.addEventListener('online', updateOnlineStatus);
+        window.addEventListener('offline', updateOnlineStatus);
+
+        // Pastikan state tersimpan sebelum tab ditutup/reload
+        window.addEventListener('beforeunload', () => {
+            saveState();
+        });
+
+        // Inisialisasi Aplikasi saat Load
+        window.onload = function() {
+            updateOnlineStatus();
+            loadSavedState();
+            setTimeout(() => {
+                renderCurrentQuestion();
+            }, 100);
+        };
+    </script>
+</body>
+</html>
